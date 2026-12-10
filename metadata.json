@@ -1,0 +1,6 @@
+{
+  "name": "Aushadh Suraksha",
+  "description": "Aushadh Suraksha Farz — Patient-friendly medicine disposal guidance based on CDSCO Guidance Document WI/01/DCC-P-25 (26 May 2025) in English, Telugu, and Hindi.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

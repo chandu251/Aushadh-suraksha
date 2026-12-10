@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Responsible medicine collection</title>
+  <desc id="desc">A secure medicine take-back container beside carefully packaged medicines, leaves, and a protected blue-green Earth.</desc>
+  <defs>
+    <linearGradient id="wash" x1="145" y1="52" x2="627" y2="539" gradientUnits="userSpaceOnUse"><stop stop-color="#E7F7F0"/><stop offset="1" stop-color="#F4FAF7"/></linearGradient>
+    <linearGradient id="planet" x1="220" y1="94" x2="526" y2="498" gradientUnits="userSpaceOnUse"><stop stop-color="#A8E8DF"/><stop offset=".56" stop-color="#51BFA8"/><stop offset="1" stop-color="#168778"/></linearGradient>
+    <linearGradient id="earth" x1="454" y1="127" x2="613" y2="292" gradientUnits="userSpaceOnUse"><stop stop-color="#54C7AE"/><stop offset="1" stop-color="#168778"/></linearGradient>
+    <linearGradient id="box" x1="265" y1="254" x2="459" y2="487" gradientUnits="userSpaceOnUse"><stop stop-color="#178C79"/><stop offset="1" stop-color="#075B50"/></linearGradient>
+    <linearGradient id="silver" x1="151" y1="280" x2="290" y2="412" gradientUnits="userSpaceOnUse"><stop stop-color="#F8FCFD"/><stop offset="1" stop-color="#D8E7E7"/></linearGradient>
+    <filter id="shadow" x="100" y="193" width="553" height="359" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="soft" x="0" y="0" width="760" height="600" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <clipPath id="globe"><circle cx="381" cy="292" r="207"/></clipPath>
+  </defs>
+  <circle cx="381" cy="301" r="248" fill="url(#wash)"/>
+  <circle cx="381" cy="292" r="216" fill="#fff" opacity=".64"/>
+  <g clip-path="url(#globe)">
+    <circle cx="381" cy="292" r="207" fill="url(#planet)"/>
+    <path d="M246 148c27-28 63-42 93-30l22 20-8 25-25 13-8 32-29 14-28-14-30 8-20-21 11-30-13-17 35 0Zm103 93 29-19 35 4 12 19 33 6 17 21-12 22-31-1-19 25-33-9-17-29-26-3-11-22 23-14Zm-129 35 22-11 15 18-9 24-19 3-17-18 8-16Zm165 81 17-14 32 7 13 21-18 22-32 7-21-18 9-25Zm81-100 26-13 24 13-5 20-24 10-18-12-3-18Z" fill="#B9E5B4" opacity=".93"/>
+    <path d="M190 280c54-24 108-34 165-31 62 4 123 23 189 57M196 331c62-19 124-26 186-20 56 5 109 20 155 42" stroke="#E9FFF7" stroke-width="2" opacity=".36"/>
+    <ellipse cx="381" cy="292" rx="82" ry="207" stroke="#ECFFF8" stroke-width="2" opacity=".42"/>
+    <ellipse cx="381" cy="292" rx="153" ry="207" stroke="#ECFFF8" stroke-width="2" opacity=".28"/>
+  </g>
+  <circle cx="381" cy="292" r="207" stroke="#fff" stroke-width="5" opacity=".78"/>
+  <circle cx="381" cy="292" r="216" stroke="#D1EDE2" stroke-dasharray="3 10"/>
+  <path d="M125 458c59-39 125-58 194-56 70 2 129 22 173 58 35 29 73 40 119 33" stroke="#C6E5D9" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="384" cy="484" rx="235" ry="35" fill="#548C78" opacity=".12" filter="url(#shadow)"/>
+
+  <!-- Dedicated medicine take-back container, placed in front of the Earth -->
+  <g class="hero-art-float">
+    <path d="M271 253h185l-13 213c-1 15-13 26-28 26H312c-15 0-27-11-28-26l-13-213Z" fill="url(#box)"/>
+    <path d="M259 245c0-12 10-22 22-22h165c12 0 22 10 22 22v10H259v-10Z" fill="#0A6D5D"/>
+    <path d="M324 223v-12c0-8 6-14 14-14h51c8 0 14 6 14 14v12" stroke="#0B6659" stroke-width="9" stroke-linecap="round"/>
+    <rect x="300" y="286" width="127" height="138" rx="15" fill="#F8FFFC"/>
+    <path d="M319 316h89" stroke="#CFE7DC" stroke-width="2"/>
+    <path d="M364 330c-14 0-25 11-25 25v16c0 14 11 25 25 25s25-11 25-25v-16c0-14-11-25-25-25Z" fill="#DDF4E9"/>
+    <path d="M364 342v42m-21-21h42" stroke="#12816E" stroke-width="8" stroke-linecap="round"/>
+    <path d="M326 408c13-8 24-12 38-12s26 4 38 12" stroke="#8FCDB6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M304 453h117" stroke="#4CB49A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  </g>
+
+  <!-- Medicine blister strip -->
+  <g class="hero-art-float hero-art-float-late" transform="rotate(-10 221 358)">
+    <rect x="142" y="288" width="145" height="137" rx="19" fill="#fff" stroke="#D5E5E8" stroke-width="3"/>
+    <rect x="154" y="300" width="121" height="112" rx="13" fill="url(#silver)"/>
+    <g fill="#fff" stroke="#C3D9DC" stroke-width="2">
+      <ellipse cx="177" cy="325" rx="12" ry="15"/><ellipse cx="214" cy="325" rx="12" ry="15"/><ellipse cx="251" cy="325" rx="12" ry="15"/>
+      <ellipse cx="177" cy="372" rx="12" ry="15"/><ellipse cx="214" cy="372" rx="12" ry="15"/><ellipse cx="251" cy="372" rx="12" ry="15"/>
+    </g>
+    <path d="M166 402h96" stroke="#B1C9CB" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Plain sealed medicine bottle, no misleading household-bin cue -->
+  <g transform="rotate(9 500 393)">
+    <rect x="472" y="337" width="61" height="20" rx="6" fill="#D9A45B"/>
+    <path d="M477 357h51l10 16v99c0 11-9 20-20 20h-31c-11 0-20-9-20-20v-99l10-16Z" fill="#FFF8EB" stroke="#DABF8D" stroke-width="3"/>
+    <rect x="477" y="393" width="51" height="51" rx="7" fill="#ECF7F0"/>
+    <path d="M488 410h29m-29 12h23" stroke="#68A993" stroke-width="3" stroke-linecap="round"/>
+    <path d="M488 377h29" stroke="#E7D5B6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leaves -->
+  <g class="hero-leaf-sway" stroke="#2E946D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 245c-3-35 13-62 48-78 4 33-9 59-48 78Z" fill="#A8D8B8"/>
+    <path d="M120 245c8-26 22-47 42-66"/>
+    <path d="M597 353c21-30 48-40 82-30-14 29-37 41-82 30Z" fill="#B9E2C0"/>
+    <path d="M597 353c22-12 46-20 70-24"/>
+    <path d="M138 481c-20-24-22-48-5-73 22 19 29 41 5 73Z" fill="#D0EBCD"/>
+    <path d="M138 481c1-22-1-42-6-62"/>
+  </g>
+  <circle cx="149" cy="197" r="5" fill="#E2B66A"/>
+  <circle cx="627" cy="294" r="4" fill="#E2B66A"/>
+  <circle cx="555" cy="100" r="4" fill="#70BFA1"/>
+  <path d="M210 183v18m-9-9h18" stroke="#E0B469" stroke-width="3" stroke-linecap="round"/>
+  <path d="m624 430 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1 4-8Z" fill="#A7D6B5"/>
+</svg>
