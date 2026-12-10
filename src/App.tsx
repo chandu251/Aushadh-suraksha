@@ -184,10 +184,25 @@ export default function App() {
   };
 
   const handleSelectIngredient = (ingredientName: string) => {
-    setQuery(ingredientName);
-    handleSearch(ingredientName, true, true);
-  };
+    const trimmed = ingredientName.trim();
 
+    if (!trimmed) return;
+
+    navigate('/');
+
+    handleSearch(trimmed, false, true);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document
+          .getElementById('search-result-card')
+          ?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+      });
+    });
+  };
   const handleResetSearch = () => {
     setQuery('');
     setResult(null);
