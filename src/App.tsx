@@ -27,7 +27,17 @@ const LEGACY_HASH_ROUTES: Record<string, string> = {
   '#official-guidance': '/official-guidance',
 };
 
-const normalizePath = (path: string) => path.length > 1 ? path.replace(/\/+$/, '') : path;
+const APP_BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+const normalizePath = (path: string) => {
+  const normalized = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  if (!APP_BASE_PATH) return normalized;
+  if (normalized === APP_BASE_PATH) return '/';
+  if (normalized.startsWith(`${APP_BASE_PATH}/`)) return normalized.slice(APP_BASE_PATH.length);
+  return normalized;
+};
+
+const browserPathFor = (appPath: string) => `${APP_BASE_PATH}${appPath === '/' ? '/' : appPath}`;
 
 interface PageBannerProps {
   title: string;
@@ -57,7 +67,7 @@ export default function App() {
   const [pathname, setPathname] = useState(() => {
     const legacyRoute = LEGACY_HASH_ROUTES[window.location.hash];
     if (legacyRoute) {
-      window.history.replaceState({}, '', legacyRoute);
+      window.history.replaceState({}, '', browserPathFor(legacyRoute));
       return legacyRoute;
     }
     return normalizePath(window.location.pathname);
@@ -72,8 +82,9 @@ export default function App() {
 
   const navigate = useCallback((destination: string, focusSearch = false, replace = false) => {
     const nextPath = normalizePath(destination);
-    if (replace) window.history.replaceState({}, '', nextPath);
-    else if (window.location.pathname !== nextPath || window.location.search) window.history.pushState({}, '', nextPath);
+    const browserPath = browserPathFor(nextPath);
+    if (replace) window.history.replaceState({}, '', browserPath);
+    else if (normalizePath(window.location.pathname) !== nextPath || window.location.search) window.history.pushState({}, '', browserPath);
     setPathname(nextPath);
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (focusSearch) {
@@ -89,14 +100,14 @@ export default function App() {
     const redirectLegacyHash = () => {
       const route = LEGACY_HASH_ROUTES[window.location.hash];
       if (!route) return;
-      window.history.replaceState({}, '', route);
+      window.history.replaceState({}, '', browserPathFor(route));
       setPathname(route);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     const handlePopState = () => {
       const route = LEGACY_HASH_ROUTES[window.location.hash];
       if (route) {
-        window.history.replaceState({}, '', route);
+        window.history.replaceState({}, '', browserPathFor(route));
         setPathname(route);
         window.scrollTo({ top: 0, behavior: 'auto' });
         return;
@@ -191,7 +202,11 @@ export default function App() {
       previewUrl = prepared.previewUrl;
       setPhotoState({ status: 'loading', previewUrl });
 
-      const response = await fetch('/api/extract-medicine-from-photo', {
+      if (import.meta.env.VITE_STATIC_DEPLOYMENT === 'true') {
+        throw new Error('Photo scanning is unavailable on GitHub Pages. Please type the medicine name instead.');
+      }
+
+      const response = await fetch(`${import.meta.env.BASE_URL}api/extract-medicine-from-photo`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ imageBase64: prepared.imageBase64, mimeType: prepared.mimeType }),

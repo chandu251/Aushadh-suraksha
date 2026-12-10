@@ -74,6 +74,12 @@ See [.env.example](.env.example) for the variable names without a credential.
 
 ## Deployment
 
+### GitHub Pages (static demo)
+
+The `Deploy to GitHub Pages` workflow builds this repository at `/Aushadh-suraksha/`, creates a `404.html` SPA fallback, and deploys `dist/` when changes reach `main`. In the GitHub repository, open **Settings → Pages** and set the source to **GitHub Actions**. The expected URL is <https://chandu251.github.io/Aushadh-suraksha/>.
+
+GitHub Pages hosts only the frontend. Typed medicine search, bundled catalogue data, translations, and local UI routes work from the static build. Photo scanning needs the Express backend and Gemini key, so the Pages build shows a message directing the user to typed search. Use Render for the full-stack version.
+
 ### Recommended: Render Web Service
 
 This app is one Express web service that serves both Vite's static build and API routes. Render's Node web service fits this architecture without splitting the frontend and backend.

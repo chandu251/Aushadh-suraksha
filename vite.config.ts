@@ -9,7 +9,22 @@ const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project from a repository subpath; Render and
+    // local builds use the site root unless VITE_BASE_PATH is explicitly set.
+    base: process.env.VITE_BASE_PATH || '/',
     plugins: [
+      {
+        name: 'prefix-root-relative-source-assets',
+        enforce: 'pre',
+        transform(code: string) {
+          const configuredBase = process.env.VITE_BASE_PATH || '/';
+          const assetBase = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
+          const rewritten = code
+            .replaceAll('"/src/assets/', `"${assetBase}src/assets/`)
+            .replaceAll("'/src/assets/", `'${assetBase}src/assets/`);
+          return rewritten === code ? null : { code: rewritten, map: null };
+        },
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
